@@ -1,0 +1,6 @@
+[submodule "restaurant-pos-backend"]
+	path = restaurant-pos-backend
+	url = .\\restaurant-pos-backend\\
+[submodule "restaurant-pos-frontend"]
+	path = restaurant-pos-frontend
+	url = .\\restaurant-pos-frontend\\
