@@ -238,7 +238,31 @@ export class OrderService {
 }
 ```
 
-h) backend/src/orders/order.module.ts
+H) We can use socket on `backend/src/orders/order.controller.ts` if we use it on service, no need to use on controller.
+
+```ts
+import { Controller, Post, Body } from "@nestjs/common";
+import { OrdersService } from "./orders.service";
+import { SocketGateway } from "../socket/socket.gateway";
+@Controller("orders")
+export class OrdersController {
+  constructor(
+    private readonly ordersService: OrdersService,
+    private readonly socketGateway: SocketGateway
+  ) {}
+  @Post()
+  async placeOrder(
+    @Body() orderDto: { tableId: number; waiterId: number; items: any[] }
+  ) {
+    const { order, kot } = await this.ordersService.placeOrder(orderDto);
+    // Notify kitchen, counter, waiter via socket.io
+    this.socketGateway.server.emit("newOrder", { order, kot });
+    return { order, kot };
+  }
+}
+```
+
+I) backend/src/orders/order.module.ts
 
 ```ts
 import { Module } from "@nestjs/common";
